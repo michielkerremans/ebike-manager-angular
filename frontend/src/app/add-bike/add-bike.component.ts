@@ -7,8 +7,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MOCK_EBIKES } from '../mock-ebikes';
 import { Ebike } from '../models/ebike.model';
+import { EbikeService } from '../services/ebike.service';
+// import { MOCK_EBIKES } from '../mock-ebikes';
 
 @Component({
   selector: 'app-add-bike',
@@ -31,7 +32,8 @@ export class AddBikeComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private ebikeService: EbikeService
   ) {}
 
   ngOnInit(): void {
@@ -48,6 +50,7 @@ export class AddBikeComponent implements OnInit {
   onSubmit(): void {
     if (this.bikeForm.valid) {
       const newBike: Ebike = {
+        id: 0,
         name: this.bikeForm.value.name,
         description: this.bikeForm.value.description,
         price: this.bikeForm.value.price,
@@ -56,15 +59,36 @@ export class AddBikeComponent implements OnInit {
         url: this.bikeForm.value.url
       };
 
-      MOCK_EBIKES.push(newBike);
-      console.log('New bike added:', newBike);
+      this.ebikeService.create(newBike).subscribe({
+        next: (createdBike) => {
+          console.log('New bike added:', createdBike);
 
-      this.snackBar.open('Bike added successfully!', 'Close', {
-        duration: 3000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top'
+          this.snackBar.open('Bike added successfully!', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top'
+          });
+          this.router.navigate(['/']);
+        },
+        error: (error) => {
+          console.error('Error adding bike:', error);
+          this.snackBar.open('Error adding bike', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top'
+          });
+        }
       });
-      this.router.navigate(['/']);
+
+      // LEGACY: Old approach using mock data array
+      // MOCK_EBIKES.push(newBike);
+      // console.log('New bike added:', newBike);
+      // this.snackBar.open('Bike added successfully!', 'Close', {
+      //   duration: 3000,
+      //   horizontalPosition: 'center',
+      //   verticalPosition: 'top'
+      // });
+      // this.router.navigate(['/']);
     } else {
       this.snackBar.open('Please fix the errors in the form', 'Close', {
         duration: 3000,

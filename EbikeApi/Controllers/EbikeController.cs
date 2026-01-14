@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using EbikeApi.Models;
+using System.Text.Json;
 
 namespace EbikeApi.Controllers
 {
@@ -7,6 +8,13 @@ namespace EbikeApi.Controllers
     [Route("api/[controller]")]
     public class EbikeController : ControllerBase
     {
+        private readonly ILogger<EbikeController> _logger;
+
+        public EbikeController(ILogger<EbikeController> logger)
+        {
+            _logger = logger;
+        }
+
         private static List<Ebike> _ebikes = new List<Ebike>
         {
             new Ebike { Id = 1, Name = "Urban Cruiser", Description = "Comfortable city e-bike with long range.", Price = 1799, Charge = 520, Power = 250, Url = "images/urban-cruiser.webp" },
@@ -31,8 +39,19 @@ namespace EbikeApi.Controllers
         [HttpPost]
         public ActionResult<Ebike> Create(Ebike ebike)
         {
+            // Log the incoming JSON payload to console
+            Console.WriteLine("\n=== POST REQUEST RECEIVED ===");
+            Console.WriteLine("Incoming JSON payload:");
+            Console.WriteLine(JsonSerializer.Serialize(ebike, new JsonSerializerOptions { WriteIndented = true }));
+
             ebike.Id = _ebikes.Max(e => e.Id) + 1;
             _ebikes.Add(ebike);
+
+            // Log the response to console
+            Console.WriteLine("\nResponse JSON (with assigned ID):");
+            Console.WriteLine(JsonSerializer.Serialize(ebike, new JsonSerializerOptions { WriteIndented = true }));
+            Console.WriteLine("=========================\n");
+
             return CreatedAtAction(nameof(GetById), new { id = ebike.Id }, ebike);
         }
 

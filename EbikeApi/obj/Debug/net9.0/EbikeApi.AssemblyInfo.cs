@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EbikeApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5a85f750bb6f55935308deecc11b4be27cc49f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5e33466b70ec95f53d744ec0977390838f4073a9")]
 [assembly: System.Reflection.AssemblyProductAttribute("EbikeApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EbikeApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

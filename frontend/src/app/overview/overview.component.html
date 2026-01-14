@@ -5,8 +5,10 @@
             + Add New Bike
         </button>
     </div>
+    @if (ebikes && ebikes.length > 0) {
+    <p>Found {{ ebikes.length }} bikes</p>
     <div class="bike-grid">
-        @for (ebike of ebikes; track ebike.name) {
+        @for (ebike of ebikes; track $index) {
         <mat-card class="bike-card" (click)="viewDetails(ebike)">
             <img mat-card-image [src]="ebike.url" [alt]="ebike.name" class="bike-image">
             <mat-card-content>
@@ -16,4 +18,7 @@
         </mat-card>
         }
     </div>
+    } @else {
+    <p>No bikes found. Ebikes array length: {{ ebikes.length }}</p>
+    }
 </div>

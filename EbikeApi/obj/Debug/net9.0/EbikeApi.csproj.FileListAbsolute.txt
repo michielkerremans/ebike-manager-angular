@@ -35,6 +35,9 @@ C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\
 C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\ref\EbikeApi.dll
 C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\bin\Debug\net9.0\EbikeApi.staticwebassets.runtime.json
 C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\hm948lpt9o-vagikyz9qx.gz
-C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\2xjfxhlsgy-25i7l6in61.gz
-C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\cdfoetx4zg-awoyoh7wnz.gz
+C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\5reva2ijdy-hyz9tx8igv.gz
 C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\e35ijecx7i-m515rchr91.gz
+C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\haajl9bac2-exb0gvitsk.gz
+C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\popg8xvxlm-eekg5al665.gz
+C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\2xjfxhlsgy-i2rqt2d4c6.gz
+C:\Users\michiel\vives2\MOBILE_IOT_APPS_2\Examen\ebike-manager-angular\EbikeApi\obj\Debug\net9.0\compressed\oc17qta12n-fe7y1amlds.gz
