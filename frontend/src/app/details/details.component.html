@@ -1,0 +1,40 @@
+<div class="container" *ngIf="ebike">
+    <div class="button-row">
+        <button mat-raised-button color="primary" (click)="goBack()" class="back-button">
+            ← Back to Overview
+        </button>
+        <button mat-raised-button color="warn" (click)="removeBike()" class="delete-button">
+            Delete Bike
+        </button>
+    </div>
+
+    <mat-card class="details-card">
+        <img mat-card-image [src]="ebike.url" [alt]="ebike.name" class="detail-image">
+        <mat-card-content>
+            <h1>{{ ebike.name }}</h1>
+            <p class="description">{{ ebike.description }}</p>
+
+            <div class="specs">
+                <div class="spec-item">
+                    <span class="spec-label">Price:</span>
+                    <span class="spec-value">€{{ ebike.price }}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Battery Capacity:</span>
+                    <span class="spec-value">{{ ebike.charge }} Wh</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Motor Power:</span>
+                    <span class="spec-value">{{ ebike.power }} W</span>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>
+
+<div class="container" *ngIf="!ebike">
+    <p>E-bike not found.</p>
+    <button mat-raised-button color="primary" (click)="goBack()">
+        Back to Overview
+    </button>
+</div>

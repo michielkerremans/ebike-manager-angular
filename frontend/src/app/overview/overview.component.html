@@ -1,8 +1,13 @@
 <div class="container">
-    <h1>Ebike Overview</h1>
+    <div class="header">
+        <h1>Ebike Overview</h1>
+        <button mat-raised-button color="primary" (click)="addBike()" class="add-button">
+            + Add New Bike
+        </button>
+    </div>
     <div class="bike-grid">
         @for (ebike of ebikes; track ebike.name) {
-        <mat-card class="bike-card">
+        <mat-card class="bike-card" (click)="viewDetails(ebike)">
             <img mat-card-image [src]="ebike.url" [alt]="ebike.name" class="bike-image">
             <mat-card-content>
                 <h2 class="bike-name">{{ ebike.name }}</h2>
